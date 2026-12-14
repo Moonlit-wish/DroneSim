@@ -83,7 +83,7 @@ public class DroneController : MonoBehaviour
 
     void ResetToStart()
     {
-        rb.position = startPosition + Vector3.up * 1.5f;
+        rb.position = startPosition + Vector3.up * 1.2f;
 
         rb.rotation = startRotaion;
         rb.linearVelocity = Vector3.zero;

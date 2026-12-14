@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -5,6 +6,7 @@ public class DroneInput : MonoBehaviour
 {
     [SerializeField] float mouseSensitivity = 0.005f;
 
+   
     InputAction throttle;
     InputAction yaw;
     InputAction pitch;
@@ -48,11 +50,12 @@ public class DroneInput : MonoBehaviour
             }
 
             virtualStick += MouseDelta * mouseSensitivity;
+
+            virtualStick.x = Mathf.Clamp(virtualStick.x + MouseDelta.x * mouseSensitivity, -1f, 1f);
+            virtualStick.y = Mathf.Clamp(virtualStick.y + MouseDelta.y * mouseSensitivity, -1f, 1f);
            
-            virtualStick = new Vector2(Mathf.Clamp(virtualStick.x, -1.0f, 1.0f ),Mathf.Clamp(virtualStick.y, -1.0f, 1.0f)) ;
-            
-            
-        }
+         }
+        
         else
         {
             virtualStick = Vector2.zero;

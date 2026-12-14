@@ -676,11 +676,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraSwithcher
   drone: {fileID: 0}
   person: {fileID: 0}
-  switchAction:
-    m_Name: Switch
+  offset: {x: 0, y: 5, z: -5}
+  CameraSpeed: 10
+  cameraAction:
+    m_Name: Camera
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 53d71e32-e9fe-498a-93a0-84ccf211562c
+    m_Id: c2f7f5d8-c200-4d62-b497-effd87725e40
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
