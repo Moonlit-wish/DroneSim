@@ -193,7 +193,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c557bf34936463943b152424f01ad469, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PropellerSpin
-  speed: 1080
+  spinSpeed: 1080
 --- !u!1 &3105004336963549732
 GameObject:
   m_ObjectHideFlags: 0
@@ -567,7 +567,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c557bf34936463943b152424f01ad469, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PropellerSpin
-  speed: 1080
+  spinSpeed: 1080
 --- !u!1 &6016889207148656157
 GameObject:
   m_ObjectHideFlags: 0
@@ -578,6 +578,10 @@ GameObject:
   m_Component:
   - component: {fileID: 2641600926805566321}
   - component: {fileID: 4684305606595470274}
+  - component: {fileID: 6338002735614737042}
+  - component: {fileID: 1499516422066434740}
+  - component: {fileID: 3802725798687697869}
+  - component: {fileID: 6464180570919876739}
   m_Layer: 0
   m_Name: Drone
   m_TagString: Player
@@ -594,7 +598,7 @@ Transform:
   m_GameObject: {fileID: 6016889207148656157}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.473, y: 1.03, z: -0.07}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -629,6 +633,86 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 0.25, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &6338002735614737042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6016889207148656157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e24603bad9ba8b4ebc3bd9c8205cc3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DroneInput
+  mouseSensitivity: 0.005
+--- !u!114 &1499516422066434740
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6016889207148656157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cf1267755b91de49b20875fc0a54885, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DroneController
+  config: {fileID: 11400000, guid: fdce8f1194475c24e9aa451c3595c9a3, type: 2}
+  maxClimbSpeed: 3
+  climbGain: 4
+  turnSpeed: 5
+--- !u!114 &3802725798687697869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6016889207148656157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72934b954a26f6b43b18f2a95b2d5b5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraSwithcher
+  drone: {fileID: 0}
+  person: {fileID: 0}
+  switchAction:
+    m_Name: Switch
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 53d71e32-e9fe-498a-93a0-84ccf211562c
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
+--- !u!54 &6464180570919876739
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6016889207148656157}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &6770517664826566563
 GameObject:
   m_ObjectHideFlags: 0
@@ -732,7 +816,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c557bf34936463943b152424f01ad469, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PropellerSpin
-  speed: -1080
+  spinSpeed: 1080
 --- !u!1 &7084177489301487558
 GameObject:
   m_ObjectHideFlags: 0
@@ -836,4 +920,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c557bf34936463943b152424f01ad469, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PropellerSpin
-  speed: -1080
+  spinSpeed: 1080

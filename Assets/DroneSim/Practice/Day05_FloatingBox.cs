@@ -19,6 +19,6 @@ public class Day05_FloatingBox : MonoBehaviour
     }
     void FixedUpdate()
     {
-        if (lifting) rb.AddForce(Vector3.up * lift, ForceMode.Acceleration);
+        if (lifting) rb.AddForce(Vector3.up * lift, ForceMode.Force);
     }
 }
