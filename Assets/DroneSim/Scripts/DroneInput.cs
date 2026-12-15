@@ -1,12 +1,14 @@
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
+using UnityEngine.Windows;
 
 public class DroneInput : MonoBehaviour
 {
     [SerializeField] float mouseSensitivity = 0.005f;
-
-   
+    [SerializeField] float gimbalSensitivity = 0.05f;
+    public CameraSwithcher cameraSwitcher;
     InputAction throttle;
     InputAction yaw;
     InputAction pitch;
@@ -16,7 +18,8 @@ public class DroneInput : MonoBehaviour
     InputAction mouseDelta;
 
     Vector2 virtualStick;
-
+    public Vector2 gimbalStick;
+  
 
     public float Throttle => throttle.ReadValue<float>();
     public float Yaw => yaw.ReadValue<float>();
@@ -41,19 +44,31 @@ public class DroneInput : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (Time.timeScale == 0)
+        {
+            return;
+        }
+
+
         if (mouseStick.IsPressed())
         {
-            if (Time.timeScale == 0)
+            //Debug.Log($"현재 모드: {cameraSwitcher.CurrentMode}");
+
+            if (cameraSwitcher.CurrentMode == CameraSwithcher.CameraMode.Gimbal)
             {
-                return;
+
+                virtualStick = Vector2.zero;
+
+                Vector2 gimbalStick2 = gimbalStick + (MouseDelta * gimbalSensitivity);
+                gimbalStick.x = Mathf.Clamp(gimbalStick2.x, -90f, 90f);
+                gimbalStick.y = Mathf.Clamp(gimbalStick2.y, -90f, 30f);
             }
-
-            virtualStick += MouseDelta * mouseSensitivity;
-
-            virtualStick.x = Mathf.Clamp(virtualStick.x + MouseDelta.x * mouseSensitivity, -1f, 1f);
-            virtualStick.y = Mathf.Clamp(virtualStick.y + MouseDelta.y * mouseSensitivity, -1f, 1f);
-           
+            else
+            {
+                Vector2 nextStick = virtualStick + (MouseDelta * mouseSensitivity);
+                virtualStick.x = Mathf.Clamp(nextStick.x, -1f, 1f);
+                virtualStick.y = Mathf.Clamp(nextStick.y, -1f, 1f);
+            }
          }
         
         else

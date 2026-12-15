@@ -25,12 +25,16 @@ public class LandingPad : MonoBehaviour
         stillSeconds = 0f;
     }
     
+    
+    void Start()
+    {
+        Landed += () => Debug.Log("착륙 성공");
+    }
     void Update()
     {
-        if (drone != null) return;
+        if (drone == null) return;
 
-        bool still = drone.linearVelocity.magnitude
-                     < maxSpeed;
+        bool still = drone.linearVelocity.magnitude < maxSpeed;
         stillSeconds = still ? stillSeconds + Time.deltaTime : 0f;
 
         if(stillSeconds > requiredSeconds)

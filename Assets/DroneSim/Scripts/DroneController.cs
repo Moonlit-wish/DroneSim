@@ -12,10 +12,6 @@ public class DroneController : MonoBehaviour
     Quaternion startRotaion;
 
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    [SerializeField] float maxClimbSpeed = 3f;
-    [SerializeField] float climbGain = 4f;
-
 
     public float turnSpeed = 5f;
 
@@ -50,6 +46,7 @@ public class DroneController : MonoBehaviour
         float wanted = -Physics.gravity.y + speedError * config.climbGain;
 
         Vector3 up = rb.rotation * Vector3.up;
+        
         float lift = Mathf.Clamp(wanted / Mathf.Max(up.y, 0.5f), 0f, config.maxLift);
         
         //Debug.Log($"lift:{lift}");
@@ -75,7 +72,7 @@ public class DroneController : MonoBehaviour
         return axis * (angle * Mathf.Deg2Rad * config.tiltGain);
     }
 
-    void OnCollisioEnter(Collision collision)
+    void OnCollisionEnter(Collision collision)
     {
         if (collision.relativeVelocity.magnitude > config.crashSpeed)
             Crashed?.Invoke();

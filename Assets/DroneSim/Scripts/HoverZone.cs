@@ -20,12 +20,12 @@ public class HoverZone : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("player") || counting != null) return;
+        if (other.CompareTag("Player") || counting != null) return;
         Entered?.Invoke();
         counting = StartCoroutine(Count());
         
     }
-    void onTriggerExit(Collider other)
+    void OnTriggerExit(Collider other)
     {
         if (!other.CompareTag("Player") || counting == null) return;
         StopCoroutine(counting);

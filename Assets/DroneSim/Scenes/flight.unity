@@ -180,17 +180,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6016889207148656157, guid: 78d0a86177b033148bf725aeae768e3d, type: 3}
   m_PrefabInstance: {fileID: 1346493847}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &63597434 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1499516422066434740, guid: 78d0a86177b033148bf725aeae768e3d, type: 3}
-  m_PrefabInstance: {fileID: 1346493847}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 63597432}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8cf1267755b91de49b20875fc0a54885, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DroneController
 --- !u!1 &448528141
 GameObject:
   m_ObjectHideFlags: 0
@@ -428,7 +417,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65e3c83dd1f0e3f48a9bb3d16d5b08b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::test
-  drone: {fileID: 63597434}
 --- !u!1 &734972988
 GameObject:
   m_ObjectHideFlags: 0
@@ -817,6 +805,14 @@ PrefabInstance:
     - target: {fileID: 6016889207148656157, guid: 78d0a86177b033148bf725aeae768e3d, type: 3}
       propertyPath: m_Name
       value: Drone
+      objectReference: {fileID: 0}
+    - target: {fileID: 6338002735614737042, guid: 78d0a86177b033148bf725aeae768e3d, type: 3}
+      propertyPath: cameraSwitcher
+      value: 
+      objectReference: {fileID: 2039171623}
+    - target: {fileID: 6338002735614737042, guid: 78d0a86177b033148bf725aeae768e3d, type: 3}
+      propertyPath: gimbalSensitivity
+      value: 0.05
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 3802725798687697869, guid: 78d0a86177b033148bf725aeae768e3d, type: 3}
@@ -1243,6 +1239,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8298ce19a9fadbd4b917abbdbac7f98b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LandingPad
+  requiredSeconds: 2
+  maxSpeed: 0.2
 --- !u!1 &2039171618
 GameObject:
   m_ObjectHideFlags: 0
@@ -1395,19 +1393,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraSwithcher
   drone: {fileID: 63597432}
   person: {fileID: 1122756626}
-  offset: {x: 0, y: 5, z: -7}
+  droneInput: {fileID: 36559546}
   CameraSpeed: 10
-  cameraAction:
-    m_Name: Camera
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 905f5fc6-7e3b-43d8-9ccc-862828c377e4
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings: []
-    m_Flags: 0
-    m_Priority: 0
   count: 0
+  CurrentMode: 0
 --- !u!1001 &4669154334492149720
 PrefabInstance:
   m_ObjectHideFlags: 0

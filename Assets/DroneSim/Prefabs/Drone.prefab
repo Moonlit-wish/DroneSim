@@ -646,6 +646,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DroneInput
   mouseSensitivity: 0.005
+  gimbalSensitivity: 0.1
+  cameraSwitcher: {fileID: 3802725798687697869}
+  gimbalStick: {x: 0, y: 0}
 --- !u!114 &1499516422066434740
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -674,9 +677,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72934b954a26f6b43b18f2a95b2d5b5d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraSwithcher
-  drone: {fileID: 0}
+  drone: {fileID: 6016889207148656157}
   person: {fileID: 0}
-  offset: {x: 0, y: 5, z: -5}
+  droneInput: {fileID: 6338002735614737042}
   CameraSpeed: 10
   cameraAction:
     m_Name: Camera
@@ -688,6 +691,9 @@ MonoBehaviour:
     m_SingletonActionBindings: []
     m_Flags: 0
     m_Priority: 0
+  count: 0
+  input: {fileID: 6338002735614737042}
+  CurrentMode: 0
 --- !u!54 &6464180570919876739
 Rigidbody:
   m_ObjectHideFlags: 0
