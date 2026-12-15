@@ -18,7 +18,6 @@ public class Checkpoint : MonoBehaviour
         {
             Passed?.Invoke(this);
         }
-        SetColor(Color.green);
-        Debug.Log("색깔변경");
+        
     }
 }

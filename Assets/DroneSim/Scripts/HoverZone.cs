@@ -17,16 +17,18 @@ public class HoverZone : MonoBehaviour
     {
         Remaining = requiredSceonds;
     }
-
     void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player") || counting != null) return;
+        Debug.Log($"HoverZone OnTriggerEnter");
+
+        if (!other.CompareTag("Player") || counting != null) return;
         Entered?.Invoke();
         counting = StartCoroutine(Count());
-        
+        Debug.Log($"{Remaining} {Count()}");
     }
     void OnTriggerExit(Collider other)
     {
+        Debug.Log($"HoverZone OnTriggerExit");
         if (!other.CompareTag("Player") || counting == null) return;
         StopCoroutine(counting);
         counting = null;
@@ -36,10 +38,12 @@ public class HoverZone : MonoBehaviour
     IEnumerator Count()
     {
         while (Remaining > 0f)
-        {
+        {            
             yield return null;
             Remaining -= Time.deltaTime;
+            Debug.Log($"{Remaining:F2}초");
         }
+
         Completed?.Invoke();
     }
     

@@ -180,6 +180,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6016889207148656157, guid: 78d0a86177b033148bf725aeae768e3d, type: 3}
   m_PrefabInstance: {fileID: 1346493847}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &63597434 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1499516422066434740, guid: 78d0a86177b033148bf725aeae768e3d, type: 3}
+  m_PrefabInstance: {fileID: 1346493847}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 63597432}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cf1267755b91de49b20875fc0a54885, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DroneController
 --- !u!1 &448528141
 GameObject:
   m_ObjectHideFlags: 0
@@ -730,6 +741,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1334984197 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -4445429081884833530, guid: 5d9ab44f63730ab4bb45bfa30b0d3ba4, type: 3}
+  m_PrefabInstance: {fileID: 1073769358}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d56f0a976a79d9f49afe69728b46f728, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Checkpoint
 --- !u!1001 &1346493847
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -820,6 +842,59 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 78d0a86177b033148bf725aeae768e3d, type: 3}
+--- !u!1 &1437238551
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1437238553}
+  - component: {fileID: 1437238552}
+  m_Layer: 0
+  m_Name: Mission
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1437238552
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1437238551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b04ad79c04e2fd64181bafdb8ac83a44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MissionManager
+  drone: {fileID: 63597434}
+  hoverZone: {fileID: 1647537883}
+  checkpoints:
+  - {fileID: 1998180281}
+  - {fileID: 1810754702}
+  - {fileID: 1700025258}
+  - {fileID: 1334984197}
+  landingPad: {fileID: 1845454952}
+  timeLimit: 180
+--- !u!4 &1437238553
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1437238551}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 5.36471, y: -0, z: 20.60671}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1499495591
 GameObject:
   m_ObjectHideFlags: 0
@@ -1059,6 +1134,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1700025258 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -4445429081884833530, guid: 5d9ab44f63730ab4bb45bfa30b0d3ba4, type: 3}
+  m_PrefabInstance: {fileID: 1712429265}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d56f0a976a79d9f49afe69728b46f728, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Checkpoint
 --- !u!1001 &1712429265
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1116,6 +1202,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5d9ab44f63730ab4bb45bfa30b0d3ba4, type: 3}
+--- !u!114 &1810754702 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -4445429081884833530, guid: 5d9ab44f63730ab4bb45bfa30b0d3ba4, type: 3}
+  m_PrefabInstance: {fileID: 1812281473}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d56f0a976a79d9f49afe69728b46f728, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Checkpoint
 --- !u!1001 &1812281473
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1241,6 +1338,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LandingPad
   requiredSeconds: 2
   maxSpeed: 0.2
+--- !u!114 &1998180281 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -4445429081884833530, guid: 5d9ab44f63730ab4bb45bfa30b0d3ba4, type: 3}
+  m_PrefabInstance: {fileID: 4669154334492149720}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d56f0a976a79d9f49afe69728b46f728, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Checkpoint
 --- !u!1 &2039171618
 GameObject:
   m_ObjectHideFlags: 0
@@ -1473,3 +1581,4 @@ SceneRoots:
   - {fileID: 1073769358}
   - {fileID: 1647537887}
   - {fileID: 1845454951}
+  - {fileID: 1437238553}
