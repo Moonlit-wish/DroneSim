@@ -29,16 +29,12 @@ public class DroneController : MonoBehaviour
     void FixedUpdate()
     {
 
-
         ApplyLift();
         rb.angularVelocity = TiltRate() + YawRate();
-
-
 
     }
     void ApplyLift()
     {
-        
 
         float targetSpeed = input.Throttle * config.maxClimbSpeed;
         float speedError = targetSpeed - rb.linearVelocity.y;
@@ -86,7 +82,6 @@ public class DroneController : MonoBehaviour
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
     }
-    // Update is called once per frame
     void Update()
     {
         if (input.ResetPressed) ResetToStart();

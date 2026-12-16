@@ -872,7 +872,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MissionManager
   drone: {fileID: 63597434}
-  hoverZone: {fileID: 1647537883}
+  hoverZone: {fileID: 1647537888}
   checkpoints:
   - {fileID: 1998180281}
   - {fileID: 1810754702}
@@ -1020,7 +1020,7 @@ GameObject:
   - component: {fileID: 1647537886}
   - component: {fileID: 1647537885}
   - component: {fileID: 1647537884}
-  - component: {fileID: 1647537883}
+  - component: {fileID: 1647537888}
   m_Layer: 0
   m_Name: HoverZone
   m_TagString: Untagged
@@ -1028,19 +1028,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1647537883
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1647537882}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 59d887627c1f4e84eac4d7184d9dbfc3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HoverZone
-  requiredSceonds: 10
 --- !u!65 &1647537884
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1134,6 +1121,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1647537888
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1647537882}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59d887627c1f4e84eac4d7184d9dbfc3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoverZone
+  requiredSceonds: 10
 --- !u!114 &1700025258 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: -4445429081884833530, guid: 5d9ab44f63730ab4bb45bfa30b0d3ba4, type: 3}

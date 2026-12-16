@@ -10,11 +10,7 @@ public class Day04_BoxSpawner : MonoBehaviour
     public event Action<int> CountChanged;
 
     readonly List<GameObject> boxes = new List<GameObject>();
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-
-   
-    // Update is called once per frame
-   
+    
     void Update()
     {
         

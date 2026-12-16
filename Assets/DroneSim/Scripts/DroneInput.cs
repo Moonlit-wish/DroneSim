@@ -1,8 +1,5 @@
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Rendering;
-using UnityEngine.Windows;
 
 public class DroneInput : MonoBehaviour
 {
@@ -41,14 +38,13 @@ public class DroneInput : MonoBehaviour
         
     }
 
-    // Update is called once per frame
+
     void Update()
     {
         if (Time.timeScale == 0)
         {
             return;
         }
-
 
         if (mouseStick.IsPressed())
         {
@@ -59,9 +55,9 @@ public class DroneInput : MonoBehaviour
 
                 virtualStick = Vector2.zero;
 
-                Vector2 gimbalStick2 = gimbalStick + (MouseDelta * gimbalSensitivity);
-                gimbalStick.x = Mathf.Clamp(gimbalStick2.x, -90f, 90f);
-                gimbalStick.y = Mathf.Clamp(gimbalStick2.y, -90f, 30f);
+                Vector2 gimbalMove = gimbalStick + (MouseDelta * gimbalSensitivity);
+                gimbalStick.x = Mathf.Clamp(gimbalMove.x, -90f, 90f);
+                gimbalStick.y = Mathf.Clamp(gimbalMove.y, -90f, 30f);
             }
             else
             {

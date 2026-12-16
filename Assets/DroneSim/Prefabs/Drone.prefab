@@ -193,7 +193,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c557bf34936463943b152424f01ad469, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PropellerSpin
-  spinSpeed: 1080
+  spinSpeed: -1080
 --- !u!1 &3105004336963549732
 GameObject:
   m_ObjectHideFlags: 0
@@ -567,7 +567,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c557bf34936463943b152424f01ad469, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PropellerSpin
-  spinSpeed: 1080
+  spinSpeed: -1080
 --- !u!1 &6016889207148656157
 GameObject:
   m_ObjectHideFlags: 0
@@ -662,8 +662,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DroneController
   config: {fileID: 11400000, guid: fdce8f1194475c24e9aa451c3595c9a3, type: 2}
-  maxClimbSpeed: 3
-  climbGain: 4
   turnSpeed: 5
 --- !u!114 &3802725798687697869
 MonoBehaviour:
@@ -681,18 +679,7 @@ MonoBehaviour:
   person: {fileID: 0}
   droneInput: {fileID: 6338002735614737042}
   CameraSpeed: 10
-  cameraAction:
-    m_Name: Camera
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: c2f7f5d8-c200-4d62-b497-effd87725e40
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings: []
-    m_Flags: 0
-    m_Priority: 0
   count: 0
-  input: {fileID: 6338002735614737042}
   CurrentMode: 0
 --- !u!54 &6464180570919876739
 Rigidbody:

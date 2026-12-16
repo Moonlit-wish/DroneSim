@@ -10,9 +10,7 @@ public class Day05_FloatingBox : MonoBehaviour
     bool lifting;
 
     void Awake() => rb = GetComponent<Rigidbody>();
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-
-    // Update is called once per frame
+   
     void Update()
     {
         lifting = Keyboard.current != null && Keyboard.current.spaceKey.isPressed;

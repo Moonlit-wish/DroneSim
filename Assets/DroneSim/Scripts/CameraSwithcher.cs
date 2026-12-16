@@ -116,7 +116,7 @@ public class CameraSwithcher : MonoBehaviour
                     transform.rotation = flatDroneRotation * gimbalRotation;
 
                     //transform.rotation = drone.transform.rotation * gimbalRotation;
-                    Debug.Log($"rotation = {transform.rotation}");
+                    //Debug.Log($"rotation = {transform.rotation}");
 
                     break;
                 }
