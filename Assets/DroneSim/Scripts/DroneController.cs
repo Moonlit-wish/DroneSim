@@ -44,8 +44,7 @@ public class DroneController : MonoBehaviour
         Vector3 up = rb.rotation * Vector3.up;
         
         float lift = Mathf.Clamp(wanted / Mathf.Max(up.y, 0.5f), 0f, config.maxLift);
-        
-        //Debug.Log($"lift:{lift}");
+
         rb.AddForce(up * lift, ForceMode.Acceleration);
     }
 

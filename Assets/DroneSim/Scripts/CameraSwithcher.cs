@@ -8,14 +8,15 @@ public class CameraSwithcher : MonoBehaviour
     [SerializeField] GameObject drone;
     [SerializeField] GameObject person;
     [SerializeField] DroneInput droneInput;
+    
     public float CameraSpeed = 10.0f;
     private InputAction cameraAction;
     public enum CameraMode
     {
-        Pilot, // 0
-        Chase, // 1
-        FPV, // 2
-        Gimbal //3
+        Pilot, 
+        Chase, 
+        FPV, 
+        Gimbal 
     }
     public int count = 0;
    
@@ -45,12 +46,8 @@ public class CameraSwithcher : MonoBehaviour
 
         switch (CurrentMode)
         {
-
-
             case CameraMode.Pilot:
                 {
-
-
                     CurrentMode = CameraMode.Pilot;
                     transform.position = person.transform.position;
                     transform.LookAt(drone.transform);
@@ -63,7 +60,6 @@ public class CameraSwithcher : MonoBehaviour
 
                     forward.y = 0f;
                     forward = forward.normalized;
-
 
                     transform.position = drone.transform.position + drone.transform.up * 3f - drone.transform.forward * 5f;
 
@@ -80,17 +76,10 @@ public class CameraSwithcher : MonoBehaviour
                     CurrentMode = CameraMode.FPV;
                     Vector3 forward = drone.transform.forward;
 
-                    forward.y = 0f;
-                    forward = forward.normalized;
-
                     transform.position = drone.transform.position + forward * 1f;
 
-                    //transform.rotation = Quaternion.Euler(
-                    //    drone.transform.eulerAngles.x,
-                    //    drone.transform.eulerAngles.y,
-                    //    drone.transform.eulerAngles.z);
-                    
                     transform.rotation = drone.transform.rotation;
+                    
                     break;
 
                 }
@@ -101,12 +90,10 @@ public class CameraSwithcher : MonoBehaviour
                     
                     Vector3 forward = drone.transform.forward;
                     forward.y = 0f;
-                    forward.Normalize();
+                    forward = forward.normalized;
 
-                   
                     transform.position = drone.transform.position + forward * 1f;
 
-                    
                     Quaternion gimbalRotation = Quaternion.Euler(-droneInput.gimbalStick.y , droneInput.gimbalStick.x, 0f);
 
                     Vector3 droneEuler = drone.transform.eulerAngles;
@@ -114,9 +101,6 @@ public class CameraSwithcher : MonoBehaviour
                     Quaternion flatDroneRotation = Quaternion.Euler(0f, droneEuler.y, 0f);
 
                     transform.rotation = flatDroneRotation * gimbalRotation;
-
-                    //transform.rotation = drone.transform.rotation * gimbalRotation;
-                    //Debug.Log($"rotation = {transform.rotation}");
 
                     break;
                 }

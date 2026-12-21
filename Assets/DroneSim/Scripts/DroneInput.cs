@@ -45,11 +45,8 @@ public class DroneInput : MonoBehaviour
         {
             return;
         }
-
         if (mouseStick.IsPressed())
         {
-            //Debug.Log($"현재 모드: {cameraSwitcher.CurrentMode}");
-
             if (cameraSwitcher.CurrentMode == CameraSwithcher.CameraMode.Gimbal)
             {
 
@@ -65,8 +62,7 @@ public class DroneInput : MonoBehaviour
                 virtualStick.x = Mathf.Clamp(nextStick.x, -1f, 1f);
                 virtualStick.y = Mathf.Clamp(nextStick.y, -1f, 1f);
             }
-         }
-        
+         }   
         else
         {
             virtualStick = Vector2.zero;

@@ -3,10 +3,8 @@ using UnityEngine;
 public class Day06_InputMonitor : MonoBehaviour
 {
     [SerializeField] DroneInput input;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
 
-    
-    
+
     void OnGUI()
     {
            GUI.Label(new Rect(100, 60, 80, 30), $"Throttle{input.Throttle:F2}");
@@ -17,9 +15,4 @@ public class Day06_InputMonitor : MonoBehaviour
           
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

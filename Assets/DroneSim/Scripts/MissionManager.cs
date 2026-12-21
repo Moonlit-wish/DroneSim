@@ -17,14 +17,17 @@ public class MissionManager : MonoBehaviour
 
     public MissionState State { get; private set; }
     public float Elapsed { get; private set; }
+   
     public int PassedCount { get; private set; }
+    
     public int Checkpoint { get; private set; }
+    
     public float HoverRemaining => hoverZone.Remaining;
     public float TimeLeft => Mathf.Max(0f, timeLimit - Elapsed);
     public bool IsFinished => State == MissionState.Success || State == MissionState.Failed;
     public float BestTime => PlayerPrefs.GetFloat(BestTimeKey, 0f);
 
-
+    
     void OnEnable()
     {
         drone.Crashed += OnCrashed;
@@ -34,7 +37,7 @@ public class MissionManager : MonoBehaviour
         foreach (Checkpoint checkpoint in checkpoints) checkpoint.Passed += OnCheckpointPassed;
     }
 
-    private void OnDisable()
+     void OnDisable()
     {
         drone.Crashed -= OnCrashed;
         hoverZone.Entered -= OnHoverEntered;
@@ -51,9 +54,19 @@ public class MissionManager : MonoBehaviour
 
     void Update()
     {
+        if(Checkpoint != 0)
+        {
+
+        }
         if (IsFinished) return;
+        
         Elapsed += Time.deltaTime;
-        if (Elapsed >= timeLimit) { Finish(MissionState.Failed); }
+       
+        if (Elapsed >= timeLimit) 
+        { 
+            Finish(MissionState.Failed); 
+        
+        }
     }
 
     void OnHoverEntered()
@@ -84,7 +97,10 @@ public class MissionManager : MonoBehaviour
 
     void OnLanded()
     {
-        if (State == MissionState.Landing) Finish(MissionState.Success);
+        if (State == MissionState.Landing)
+        {
+            Finish(MissionState.Success);
+        }
     }
 
     void OnCrashed()

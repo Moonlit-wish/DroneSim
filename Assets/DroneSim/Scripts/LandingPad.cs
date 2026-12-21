@@ -5,7 +5,6 @@ public class LandingPad : MonoBehaviour
 {
     [SerializeField] float requiredSeconds = 2f;
     [SerializeField] float maxSpeed = 0.2f;
-    //[SerializeField] ParticleSystem dust;
 
     public event Action Landed;
 
@@ -16,8 +15,8 @@ public class LandingPad : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
         drone = other.attachedRigidbody;
-        //if (dust != null) dust.Play();
     }
+    
     void OnTriggerExit(Collider other)
     {
         if (!other.CompareTag("Player")) return;
@@ -26,10 +25,6 @@ public class LandingPad : MonoBehaviour
     }
     
     
-    void Start()
-    {
-        Landed += () => Debug.Log("착륙 성공");
-    }
     void Update()
     {
         if (drone == null) return;
@@ -41,7 +36,6 @@ public class LandingPad : MonoBehaviour
         {
             stillSeconds = 0f;
             Landed?.Invoke();
-
         }
     }
 

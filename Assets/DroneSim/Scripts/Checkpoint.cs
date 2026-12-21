@@ -13,7 +13,7 @@ public class Checkpoint : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        Debug.Log("트리거 감지: " + other.name);
+        
         if (other.CompareTag("Player"))
         {
             Passed?.Invoke(this);

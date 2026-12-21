@@ -1104,6 +1104,16 @@
                     "interactions": "",
                     "initialStateCheck": true,
                     "priority": 0
+                },
+                {
+                    "name": "Hovering",
+                    "type": "Button",
+                    "id": "642a933c-fb5e-4fdf-b02f-9cd625a64ccd",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -1293,6 +1303,17 @@
                     "action": "Pitch",
                     "isComposite": false,
                     "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "d765239c-d981-41dd-8abd-350b493fd555",
+                    "path": "",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Hovering",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         }

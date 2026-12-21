@@ -1,4 +1,5 @@
 using UnityEngine;
+
 [CreateAssetMenu(fileName = " DroneConfig", menuName = "DroneSim/Drone Config")]
 public class DroneConfig : ScriptableObject
 {
@@ -14,7 +15,4 @@ public class DroneConfig : ScriptableObject
 
     [Header("Ãæµ¹")]
     [Min(0f)] public float crashSpeed = 2f;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
- 
-
 }
