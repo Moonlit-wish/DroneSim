@@ -12,6 +12,9 @@ public class MissionManager : MonoBehaviour
     [SerializeField] Checkpoint[] checkpoints;
     [SerializeField] LandingPad landingPad;
     [SerializeField] float timeLimit = 180f;
+    
+    [SerializeField] AudioSource failed;
+    [SerializeField] AudioSource shutdown;
 
     public event Action<MissionState> StateChanged;
 
@@ -19,14 +22,18 @@ public class MissionManager : MonoBehaviour
     public float Elapsed { get; private set; }
    
     public int PassedCount { get; private set; }
-    
-    public int Checkpoint { get; private set; }
+
+    public int Checkpoint;
     
     public float HoverRemaining => hoverZone.Remaining;
     public float TimeLeft => Mathf.Max(0f, timeLimit - Elapsed);
     public bool IsFinished => State == MissionState.Success || State == MissionState.Failed;
     public float BestTime => PlayerPrefs.GetFloat(BestTimeKey, 0f);
-
+    
+    void Awake()
+    {
+        failed = GetComponent<AudioSource>();
+    }
     
     void OnEnable()
     {
@@ -49,15 +56,14 @@ public class MissionManager : MonoBehaviour
 
     void Start()
     {
+        Checkpoint = checkpoints.Length;
         foreach (Checkpoint checkpoint in checkpoints) { checkpoint.SetColor(Color.gray); }
     }
 
     void Update()
     {
-        if(Checkpoint != 0)
-        {
-
-        }
+        
+        
         if (IsFinished) return;
         
         Elapsed += Time.deltaTime;
@@ -84,12 +90,13 @@ public class MissionManager : MonoBehaviour
 
     void OnCheckpointPassed(Checkpoint passed)
     {
+
         if(State != MissionState.Checkpoints) return;
         if (passed != checkpoints[PassedCount]) return;
 
         passed.SetColor(Color.green);
         PassedCount++;
-
+        
         if (PassedCount < checkpoints.Length)
             checkpoints[PassedCount].SetColor(Color.yellow);
         else ChangeState(MissionState.Landing);
@@ -99,17 +106,27 @@ public class MissionManager : MonoBehaviour
     {
         if (State == MissionState.Landing)
         {
+            shutdown.Play();
             Finish(MissionState.Success);
+            
         }
     }
 
     void OnCrashed()
     {
-        if (!IsFinished) Finish(MissionState.Failed);
+
+        if (!IsFinished)
+        {
+            failed.Play();
+            Finish(MissionState.Failed);
+        }
+
+        
     }
     void Finish(MissionState result)
     {
         drone.enabled = false;
+        
         
         if(result == MissionState.Success && (BestTime == 0f || Elapsed < BestTime))
         {

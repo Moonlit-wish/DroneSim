@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 
+
 public class DroneController : MonoBehaviour
 {
     [SerializeField] DroneConfig config;
@@ -15,12 +16,13 @@ public class DroneController : MonoBehaviour
 
     public float turnSpeed = 5f;
 
-
+    AudioSource crash;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
         input = GetComponent<DroneInput>();
+        crash = GetComponent<AudioSource>();
         startPosition = transform.position;
         startRotaion = transform.rotation;
 
@@ -46,6 +48,8 @@ public class DroneController : MonoBehaviour
         float lift = Mathf.Clamp(wanted / Mathf.Max(up.y, 0.5f), 0f, config.maxLift);
 
         rb.AddForce(up * lift, ForceMode.Acceleration);
+        
+        //Debug.DrawRay(rb.position, up * (lift * 0.2f), Color.green, Time.fixedDeltaTime);
     }
 
 
@@ -71,6 +75,7 @@ public class DroneController : MonoBehaviour
     {
         if (collision.relativeVelocity.magnitude > config.crashSpeed)
             Crashed?.Invoke();
+        
     }
 
     void ResetToStart()

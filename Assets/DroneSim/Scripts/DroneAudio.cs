@@ -8,7 +8,7 @@ public class DroneAudio : MonoBehaviour
     [SerializeField] DroneInput input;
     [SerializeField] float minPitch = 0.8f;
     [SerializeField] float maxPitch = 1.4f;
-
+    [SerializeField] GameObject pause;
     AudioSource source;
 
     void Awake()
@@ -20,7 +20,12 @@ public class DroneAudio : MonoBehaviour
     {
         float amount = (input.Throttle + 1f) / 2f;
         source.pitch = Mathf.Lerp(minPitch, maxPitch, amount);
-        source.mute = !drone.enabled || Time.timeScale == 0f;
+        if (pause.activeSelf == true)
+        {
+            source.mute = true;
+        }
+        else
+            source.mute = false;
     }
     
 

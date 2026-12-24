@@ -8,7 +8,7 @@ public class MenuController : MonoBehaviour
 {
     [SerializeField] GameObject pausePanel;
     [SerializeField] MissionManager mission;
-
+    [SerializeField] AudioSource source;
     InputAction pauseAction;
     
     void Awake()
@@ -30,26 +30,28 @@ public class MenuController : MonoBehaviour
         pausePanel.SetActive(pause);
         if (pause)
         {
+            source.mute = true;
             Time.timeScale = 0f;
         }
         else
         {
+            source.mute = false;
             Time.timeScale = 1.0f;
         }
     }
 
     public void LoadFlight()
     {
-        Debug.Log("다시 시작버튼");
+        
         Load("Flight");
     }
     public void LoadMenu(){
-        Debug.Log("메뉴로");
+        
             Load("Menu");
         }
     public void Quit()
     {
-        Debug.Log("종료 (에디터에서는 종료되지 않는다.)");
+        
         Application.Quit();
     }
 

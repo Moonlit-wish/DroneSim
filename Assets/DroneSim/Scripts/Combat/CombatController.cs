@@ -1,0 +1,80 @@
+using System;
+using UnityEngine;
+
+public class CombatController : MonoBehaviour
+{
+
+    [SerializeField] DroneConfig config;
+    public event Action Crashed;
+
+    Rigidbody rb;
+    DroneInput input;
+    Vector3 startPosition;
+    Quaternion startRotaion;
+
+
+
+    public float turnSpeed = 5f;
+
+    AudioSource crash;
+
+    void Awake()
+    {
+        rb = GetComponent<Rigidbody>();
+        input = GetComponent<DroneInput>();
+        crash = GetComponent<AudioSource>();
+        startPosition = transform.position;
+        startRotaion = transform.rotation;
+
+    }
+
+    void FixedUpdate()
+    {
+
+        ApplyLift();
+        rb.angularVelocity = TiltRate() + YawRate();
+
+    }
+    void ApplyLift()
+    {
+
+        float targetSpeed = input.Throttle * config.maxClimbSpeed;
+        float speedError = targetSpeed - rb.linearVelocity.y;
+
+        float wanted = -Physics.gravity.y + speedError * config.climbGain;
+
+        Vector3 up = rb.rotation * Vector3.up;
+
+        float lift = Mathf.Clamp(wanted / Mathf.Max(up.y, 0.5f), 0f, config.maxLift);
+
+        rb.AddForce(up * lift, ForceMode.Acceleration);
+
+        //Debug.DrawRay(rb.position, up * (lift * 0.2f), Color.green, Time.fixedDeltaTime);
+    }
+
+
+    Vector3 YawRate()
+    {
+        return Vector3.up * (input.Yaw * config.maxYawSpeed * Mathf.Deg2Rad);
+    }
+
+    Vector3 TiltRate()
+    {
+        Quaternion heading = Quaternion.Euler(0f, rb.rotation.eulerAngles.y, 0f);
+        Quaternion tilt = Quaternion.Euler
+            (input.Pitch * config.maxTiltAngle, 0f, -input.Roll * config.maxTiltAngle);
+        Vector3 currentUp = rb.rotation * Vector3.up;
+        Vector3 targetUp = heading * tilt * Vector3.up;
+
+        Quaternion difference = Quaternion.FromToRotation(currentUp, targetUp);
+        difference.ToAngleAxis(out float angle, out Vector3 axis);
+        return axis * (angle * Mathf.Deg2Rad * config.tiltGain);
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        if (collision.relativeVelocity.magnitude > config.crashSpeed)
+            Crashed?.Invoke();
+
+    }
+}
