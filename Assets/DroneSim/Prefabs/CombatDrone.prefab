@@ -367,7 +367,7 @@ GameObject:
   - component: {fileID: 4321109103932712321}
   - component: {fileID: 126448633844609773}
   m_Layer: 0
-  m_Name: gun
+  m_Name: Gun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -381,15 +381,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2942995136239383097}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.12, z: 0.15}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1472928653558967571}
   - {fileID: 6180288702775568846}
   - {fileID: 8419656731479373246}
-  m_Father: {fileID: 2641600926805566321}
+  m_Father: {fileID: 5491051946607888555}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &126448633844609773
 MonoBehaviour:
@@ -409,6 +409,38 @@ MonoBehaviour:
   targetLayer:
     serializedVersion: 2
     m_Bits: 0
+--- !u!1 &2984489311015254750
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5491051946607888555}
+  m_Layer: 0
+  m_Name: GunPivot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5491051946607888555
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2984489311015254750}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.12, z: 0.15}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4321109103932712321}
+  m_Father: {fileID: 2641600926805566321}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3105004336963549732
 GameObject:
   m_ObjectHideFlags: 0
@@ -907,7 +939,7 @@ GameObject:
   - component: {fileID: 4684305606595470274}
   - component: {fileID: 6464180570919876739}
   - component: {fileID: 5926302293489675220}
-  - component: {fileID: 1499516422066434740}
+  - component: {fileID: 2622947205850881749}
   - component: {fileID: 5747431652000886675}
   - component: {fileID: 8283659043946568404}
   m_Layer: 0
@@ -938,7 +970,7 @@ Transform:
   - {fileID: 4892515362194810813}
   - {fileID: 6907266464216891819}
   - {fileID: 8358138550068608340}
-  - {fileID: 4321109103932712321}
+  - {fileID: 5491051946607888555}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &4684305606595470274
@@ -1001,7 +1033,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 637bd86625734b642885e2f5ef8b84af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatInput
---- !u!114 &1499516422066434740
+--- !u!114 &2622947205850881749
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1010,10 +1042,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 6016889207148656157}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8cf1267755b91de49b20875fc0a54885, type: 3}
+  m_Script: {fileID: 11500000, guid: b1494e80d473b4f4d97b64b9e6a2fc05, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DroneController
-  config: {fileID: 11400000, guid: fdce8f1194475c24e9aa451c3595c9a3, type: 2}
+  m_EditorClassIdentifier: Assembly-CSharp::CombatController
+  config: {fileID: 11400000, guid: 92e9f244f76d6e94e8fe1396a35f0406, type: 2}
   turnSpeed: 5
 --- !u!82 &5747431652000886675
 AudioSource:
@@ -1124,7 +1156,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 220e6f8412c09504b98766ce804d1414, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DroneAudio
-  drone: {fileID: 1499516422066434740}
+  drone: {fileID: 0}
   input: {fileID: 0}
   minPitch: 0.8
   maxPitch: 1.4

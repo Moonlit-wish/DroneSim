@@ -14,6 +14,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/DroneSim/Scenes/Flight.unity
     guid: f3e232cc4f79f8141adaca19d85a7bce
+  - enabled: 0
+    path: Assets/DroneSim/Scenes/Combat.unity
+    guid: 60eb8f34c8e14594aaf47b0856a3eb9d
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: bf0b554023a564745b07bf462d4148cf, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

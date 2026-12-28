@@ -140,7 +140,18 @@ crashlytics-build.properties
 /ProfilerCaptures/
 
 # Local DroneSim presentation materials
-/DroneSim_Review*.pptx
+/.presentation-draft/
+/*.ppt
+/*.pptx
+/*.pdf
+/*.mp4
+/*.mov
+/*.avi
+/*.png
+/*.jpg
+/*.jpeg
+/*.gif
+/~$*
 /DroneSim_Rehearsal*.html
 /DroneSim_Script*.docx
 /DroneSim_Script*.txt

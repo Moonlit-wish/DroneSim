@@ -22,7 +22,7 @@ public class DroneAudio : MonoBehaviour
         source.pitch = Mathf.Lerp(minPitch, maxPitch, amount);
         if (pause.activeSelf == true)
         {
-            source.mute = true;
+            source.Stop();
         }
         else
             source.mute = false;

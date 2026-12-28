@@ -4,11 +4,11 @@ using UnityEngine;
 public class CombatController : MonoBehaviour
 {
 
-    [SerializeField] DroneConfig config;
+    [SerializeField] CombatConfig config;
     public event Action Crashed;
 
     Rigidbody rb;
-    DroneInput input;
+    CombatInput input;
     Vector3 startPosition;
     Quaternion startRotaion;
 
@@ -21,7 +21,7 @@ public class CombatController : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
-        input = GetComponent<DroneInput>();
+        input = GetComponent<CombatInput>();
         crash = GetComponent<AudioSource>();
         startPosition = transform.position;
         startRotaion = transform.rotation;
