@@ -1,20 +1,31 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Pause : MonoBehaviour
 {
-    [SerializeField] GameObject drone;
+    [SerializeField] GameObject pausePanel;
+    [SerializeField] MissionManager mission;
 
-    
-   
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    InputAction pauseAction;
+
+    void Awake()
     {
-        
+        pauseAction = InputSystem.actions.FindAction("Drone/Pause", true);
+
+        if (pausePanel != null) pausePanel.SetActive(false);
     }
 
-    // Update is called once per frame
     void Update()
     {
-        
+        if (pausePanel == null || mission.IsFinished) return;
+        if (pauseAction.WasPressedThisFrame()) TogglePause();
     }
+
+    public void TogglePause()
+    {
+        bool pause = !pausePanel.activeSelf;
+        pausePanel.SetActive(pause);
+        Time.timeScale = pause ? 0f : 1f;
+    }
+
 }

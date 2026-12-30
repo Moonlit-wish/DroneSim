@@ -493,6 +493,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4223391150061071559, guid: 63e8f190248c5dc48b95cc57db4ee3c2, type: 3}
+      propertyPath: crosshair
+      value: 
+      objectReference: {fileID: 860320606}
     - target: {fileID: 5315598014658660433, guid: 63e8f190248c5dc48b95cc57db4ee3c2, type: 3}
       propertyPath: targetLayer.m_Bits
       value: 4294967295
@@ -508,12 +512,16 @@ PrefabInstance:
     m_RemovedComponents:
     - {fileID: 3802725798687697869, guid: 63e8f190248c5dc48b95cc57db4ee3c2, type: 3}
     - {fileID: 8283659043946568404, guid: 63e8f190248c5dc48b95cc57db4ee3c2, type: 3}
+    - {fileID: 4223391150061071559, guid: 63e8f190248c5dc48b95cc57db4ee3c2, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 2641600926805566321, guid: 63e8f190248c5dc48b95cc57db4ee3c2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 182627051}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2984489311015254750, guid: 63e8f190248c5dc48b95cc57db4ee3c2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1028286920}
   m_SourcePrefab: {fileID: 100100000, guid: 63e8f190248c5dc48b95cc57db4ee3c2, type: 3}
 --- !u!1 &397243107
 GameObject:
@@ -1334,6 +1342,29 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &1028286918 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2984489311015254750, guid: 63e8f190248c5dc48b95cc57db4ee3c2, type: 3}
+  m_PrefabInstance: {fileID: 210484625}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1028286920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1028286918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6876adf30420d2498b892c0a0d0dcaa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunPivot
+  mainCamera: {fileID: 182627050}
+  crosshair: {fileID: 860320606}
+  maxDistance: 1000
+  targetLayer:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &1057592737
 GameObject:
   m_ObjectHideFlags: 0

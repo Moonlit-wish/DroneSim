@@ -26,17 +26,14 @@ public class MenuController : MonoBehaviour
 
     public void TogglePause()
     {
-        bool pause = false == pausePanel.activeSelf;
+        bool pause = !pausePanel.activeSelf;
+
+        Time.timeScale = pause ? 0f : 1f;
         pausePanel.SetActive(pause);
-        if (pause)
+
+        if (source != null)
         {
-            source.mute = true;
-            Time.timeScale = 0f;
-        }
-        else
-        {
-            source.mute = false;
-            Time.timeScale = 1.0f;
+            source.mute = pause;
         }
     }
 

@@ -121,7 +121,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8419656731479373246}
-  - component: {fileID: 5315598014658660433}
   m_Layer: 0
   m_Name: FirePoint
   m_TagString: Untagged
@@ -144,24 +143,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4321109103932712321}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5315598014658660433
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 821897533788959565}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 99d2639de50cf88418952fa2cf38e90f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Shot
-  firePos: {fileID: 0}
-  remain: 0
-  rayDistance: 10
-  targetLayer:
-    serializedVersion: 2
-    m_Bits: 0
 --- !u!1 &1649636856965110653
 GameObject:
   m_ObjectHideFlags: 0
@@ -365,7 +346,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4321109103932712321}
-  - component: {fileID: 126448633844609773}
+  - component: {fileID: 4223391150061071559}
   m_Layer: 0
   m_Name: Gun
   m_TagString: Untagged
@@ -391,7 +372,7 @@ Transform:
   - {fileID: 8419656731479373246}
   m_Father: {fileID: 5491051946607888555}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &126448633844609773
+--- !u!114 &4223391150061071559
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -400,15 +381,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 2942995136239383097}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 99d2639de50cf88418952fa2cf38e90f, type: 3}
+  m_Script: {fileID: 11500000, guid: dd0601d6e63703d4fb7b6a084061c6f5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Shot
-  firePos: {fileID: 8419656731479373246}
-  remain: 0
-  rayDistance: 10
-  targetLayer:
-    serializedVersion: 2
-    m_Bits: 0
+  m_EditorClassIdentifier: Assembly-CSharp::GunAim
+  aimDistance: 1000
+  crosshair: {fileID: 0}
 --- !u!1 &2984489311015254750
 GameObject:
   m_ObjectHideFlags: 0
